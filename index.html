@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Технологии роскоши: салоны Mercedes-Benz V-Class на заказ</title>
+<meta name="description" content="Ателье «Технологии роскоши»: индивидуальные салоны на базе Mercedes-Benz V-Class. Официальный VanPartner, семь цехов в Зеленограде, с 2003 года.">
+<meta name="theme-color" content="#050506">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Технологии роскоши">
+<meta property="og:title" content="Кабинет, который едет с вами">
+<meta property="og:description" content="Индивидуальные салоны на базе Mercedes-Benz V-Class. Официальный VanPartner Mercedes-Benz.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/lenis.css">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="vendor/fonts/manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="vendor/fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* fonts served from the site (OFL, vendor/fonts): Latin + Cyrillic subsets of the variable fonts */
+@font-face{font-family:"Cormorant Garamond";src:url(vendor/fonts/cormorant.woff) format("woff");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(vendor/fonts/cormorant-italic.woff) format("woff");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(vendor/fonts/manrope.woff) format("woff");font-weight:200 800;font-style:normal;font-display:swap}
+/* Noir: one deliberate dark look. Black lacquer, ivory type, champagne-gold hairlines. */
+:root{
+  --bg:#050506; --fg:#ece6dc; --mute:#b3ab9e; --gold:#c8a46a; --line:rgba(236,230,220,.16); --card:rgba(8,8,9,.88);
+  --display:"Cormorant Garamond","Times New Roman",serif; --body:"Manrope",Arial,sans-serif; --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --gx:max(16px, env(safe-area-inset-left,0px)); --gr:max(16px, env(safe-area-inset-right,0px));
+  --pad:clamp(16px,4vw,72px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.55;margin:0;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.scroll{position:relative;z-index:1;height:1600vh;pointer-events:none}   /* 15 screens of scroll + the last one */
+#veil{position:fixed;inset:0;z-index:15;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.4,0,.2,1)}
+#veil.on{opacity:1;transition-duration:.34s}
+.ui{position:fixed;inset:0;z-index:5;pointer-events:none}
+.ui a,.ui button,.ui input,.ui form{pointer-events:auto}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:var(--display);font-weight:300;margin:0;line-height:.95;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65))}
+
+/* header */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:22px max(var(--pad),env(safe-area-inset-right,0px)) 22px max(var(--pad),env(safe-area-inset-left,0px));pointer-events:none}
+.nav a,.nav button{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;color:var(--fg);text-decoration:none}
+.brand svg{width:40px;height:40px;color:var(--gold)}
+.brand b{display:block;font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:5px}
+.nav-r{display:flex;align-items:center;gap:22px}
+.tel{font-family:var(--mono);font-size:13px;color:var(--fg);text-decoration:none}.tel:hover,.addr a:hover{color:var(--gold)}.addr a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border:1px solid var(--gold);border-radius:999px;color:var(--fg);background:transparent;font:500 14px var(--body);cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:#0a0907}
+.btn.solid{background:var(--gold);color:#0a0907}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+
+/* chapter rail */
+.rail{position:fixed;right:max(var(--pad),calc(env(safe-area-inset-right,0px) + 16px));top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:16px}
+.rail i{display:flex;align-items:center;justify-content:flex-end;gap:10px;font:400 12px var(--mono);font-style:normal;color:var(--mute);letter-spacing:.12em}
+.rail i::after{content:"";width:18px;height:1px;background:var(--mute);transition:width .5s,background .5s}
+.rail i span{opacity:0;transition:opacity .4s}
+.rail i.on{color:var(--fg)}.rail i.on::after{width:48px;background:var(--gold)}.rail i.on span{opacity:1}
+
+/* loader + intro titles + curtains */
+.loader{position:fixed;inset:0;z-index:40;display:grid;place-content:center;text-align:center;gap:26px;pointer-events:none;transition:opacity 1.2s ease 1.1s,visibility 0s linear 2.3s}
+.curtain{position:fixed;left:0;right:0;height:50.5%;background:#000;z-index:39;transition:transform 1.6s cubic-bezier(.77,0,.18,1)}
+.curtain.t{top:0}.curtain.b{bottom:0}
+body.open .curtain.t{transform:translateY(-100%)}body.open .curtain.b{transform:translateY(100%)}
+body.open .loader{opacity:0;visibility:hidden}
+.loader .title{font-family:var(--display);font-weight:300;margin:0;font-size:clamp(46px,11vw,190px);text-transform:uppercase;letter-spacing:.03em;line-height:.86}
+.loader .title em{font-style:italic;color:var(--gold);text-transform:none;font-size:.82em}
+.loader .title .ch{display:inline-block;opacity:0;transform:translateY(40%);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.load{display:grid;justify-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--mute);transition:opacity .5s}
+.load .track{width:180px;height:1px;background:var(--line);overflow:hidden}
+.load .track i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .3s}
+body.loaded .load{opacity:0}
+
+/* fixed chapter overlays (opacity driven by story time in app.js) */
+.ch-block{position:fixed;z-index:10;visibility:hidden;opacity:0;will-change:opacity,transform}
+.hero-copy{left:max(var(--pad),env(safe-area-inset-left,0px));bottom:12vh;max-width:760px;display:grid;gap:18px}
+.hero-copy h1,.hero-copy h2{font-size:clamp(44px,5.5vw,104px)}
+.hero-copy p{margin:0;color:var(--mute);max-width:46ch;font-size:clamp(15px,1.2vw,19px)}
+.fly-line h2{font-size:clamp(34px,3.6vw,64px)}
+.fact{left:max(var(--pad),env(safe-area-inset-left,0px));bottom:12vh;display:grid;gap:10px;max-width:620px}
+.fact b{font-family:var(--display);font-weight:300;font-size:clamp(84px,12vw,200px);line-height:.95;font-variant-numeric:lining-nums}
+.fact span{font-size:clamp(15px,1.3vw,20px);color:var(--fg);max-width:30ch}
+.fact small{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.drag{right:max(calc(var(--pad) + 90px),env(safe-area-inset-right,0px));bottom:12vh;display:flex;align-items:center;gap:14px;font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.drag .orb{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);position:relative}
+.drag .orb::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px dashed var(--line);animation:spin 9s linear infinite}
+.drag .orb::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.styles{left:max(var(--pad),env(safe-area-inset-left,0px));right:max(calc(var(--pad) + 90px),env(safe-area-inset-right,0px));bottom:max(28px,env(safe-area-inset-bottom,0px));display:grid;gap:18px}
+.styles h2{font-size:clamp(36px,5vw,84px)}
+.switch{display:flex;gap:10px;flex-wrap:wrap}
+.switch button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 18px 8px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font:400 15px var(--body);cursor:pointer;;transition:border-color .3s}
+.switch button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.switch .sw{display:flex}.switch .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.25);margin-left:-5px}
+.switch .sw i:first-child{margin-left:0}
+.styles .now{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.styles .now b{color:var(--gold);font-weight:400}
+.callout{position:fixed;left:0;top:0;z-index:11;opacity:0;pointer-events:none;will-change:transform}
+.callout i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:rgba(200,164,106,.25)}
+.callout u{position:absolute;left:0;top:0;width:0;height:1px;background:var(--gold);transform-origin:0 50%}
+.callout div{position:absolute;left:0;top:0;display:grid;gap:4px}
+.callout b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05}
+.callout span{font-size:14px;color:var(--mute)}
+.callout span{color:#d8d1c5}
+/* dark glass plate: labels stay readable over bright leather and light panels */
+.callout div{padding:12px 18px 14px;width:max-content;max-width:min(320px,calc(100vw - 32px));background:rgba(8,8,9,.86);border:1px solid var(--line);border-radius:12px;}
+/* copy placed on the cabin photo gets a soft dark backing */
+.on-photo::before{content:"";position:absolute;z-index:-1;left:-24vw;right:-18vw;top:-30vh;bottom:-30vh;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,.62) 50%,transparent)}
+.nav::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);transition:background .4s}
+body.inside .nav::before{background:linear-gradient(180deg,rgba(5,5,6,.9),rgba(5,5,6,.78) 62%,transparent)}
+.cta{inset:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px clamp(24px,4vw,80px);align-items:center;
+  padding:92px max(calc(var(--pad) + 90px),env(safe-area-inset-right,0px)) 24px max(var(--pad),env(safe-area-inset-left,0px));
+  background:var(--bg)}
+/* wide screens: the car stays in the studio behind the copy (left), the form sits on the right on a dark glass */
+@media (min-width:901px){
+  .cta{background:transparent;align-items:stretch}
+  .cta>div:first-child{display:flex;flex-direction:column}
+  .cta .addr{margin-top:auto}
+  .cta>.form{align-self:center}
+}
+/* real-looking cabin photo behind the final CTA on phones (Gemini render) */
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.78) 42%,rgba(5,5,6,.38) 100%),url(assets/interior.jpg) center 60%/cover no-repeat;
+  background:linear-gradient(90deg,rgba(5,5,6,.94) 0%,rgba(5,5,6,.78) 42%,rgba(5,5,6,.38) 100%),image-set(url(assets/interior.webp) type("image/webp"),url(assets/interior.jpg) type("image/jpeg")) center 60%/cover no-repeat}
+@media (min-width:901px){.cta::before{background:linear-gradient(180deg,rgba(5,5,6,.8) 0%,rgba(5,5,6,.2) 34%,transparent 60%,rgba(5,5,6,.85) 100%),linear-gradient(90deg,transparent 40%,rgba(5,5,6,.6) 78%)}}
+.cta h2{font-size:clamp(42px,6vw,110px);margin:16px 0 22px}
+.cta p{color:var(--mute);max-width:46ch;margin:0}
+.addr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px;font-size:14px;line-height:1.5}
+.addr .k{display:block;font:400 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.form{display:grid;gap:18px;padding:clamp(20px,3vw,40px);border:1px solid var(--line);background:var(--card);}
+.form label{display:grid;gap:6px;font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.form input{font:400 18px var(--body);color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 0;border-radius:0}
+.form input:focus{outline:0;border-bottom-color:var(--gold)}
+.note{font-size:13px;color:var(--gold);min-height:1.3em}
+.form select{font:400 18px var(--body);color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);padding:9px 0;border-radius:0;text-transform:none;letter-spacing:0}
+.form select option{background:#111;color:var(--fg)}
+.form .consent{display:flex;align-items:flex-start;gap:10px;font:400 13px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--mute);cursor:pointer}
+.consent input{appearance:auto;width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--gold);border:0;padding:0}
+.consent a{color:var(--fg)}
+.credit{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.credit a{color:var(--mute)}
+/* showcase (podium) */
+.showcase-h{left:max(var(--pad),env(safe-area-inset-left,0px));top:14vh;display:grid;gap:18px;max-width:640px}
+.showcase-h h2{font-family:var(--body);font-weight:600;font-size:clamp(38px,4.4vw,84px);white-space:nowrap;line-height:.95;letter-spacing:-.035em;text-transform:uppercase}
+.showcase-h h2 em{font-family:var(--display);font-weight:300;font-style:italic;text-transform:none;letter-spacing:-.01em}
+.glass{background:rgba(12,12,13,.88);border:1px solid var(--line);;border-radius:18px}
+.spec,.config{right:max(calc(var(--pad) + 76px),env(safe-area-inset-right,0px));width:min(380px,calc(100vw - 32px));padding:24px;display:grid;gap:18px;
+  background:rgba(12,12,13,.88);border:1px solid var(--line);;border-radius:18px}
+.spec{top:50%;margin-top:-210px}
+.spec-top{display:grid;gap:6px}
+.spec-top b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.spec-sub{font-size:13px;color:var(--mute)}
+.spec dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spec dl div{background:rgba(8,8,9,.92);padding:12px 14px;display:grid;gap:4px;min-width:0}
+.spec dt{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.spec dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.spec-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(200,164,106,.4);border-radius:999px;padding:6px 10px}
+/* configurator */
+.config{top:50%;transform:translateY(-50%)!important;max-height:calc(100vh - 120px);overflow:auto;gap:14px}
+.cfg-head{display:grid;gap:8px}
+.cfg-head h2{font-size:34px}
+.cfg-group{display:grid;gap:10px}
+.cfg-lab{font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.config .switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.config .switch button{width:100%;justify-content:center;flex-direction:column;gap:6px;min-height:64px;padding:8px 6px;border-radius:14px;font-size:12.5px;line-height:1.15;text-align:center}
+.opt{display:flex;align-items:center;gap:12px;min-height:34px;cursor:pointer;font-size:14.5px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .tg{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;flex:none;transition:background .3s}
+.opt .tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--fg);transition:transform .3s}
+.opt input:checked + .tg{background:var(--gold)}
+.opt input:checked + .tg::after{transform:translateX(16px);background:#0a0907}
+.opt input:focus-visible + .tg{outline:1px solid var(--gold);outline-offset:3px}
+.cfg-sum{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.cfg-sum span{font-size:13px;color:var(--mute)}
+.ui label{pointer-events:auto}
+@media (max-width:900px){
+  .showcase-h{top:92px;right:var(--gr)}
+  .spec{top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));margin:0;left:var(--gx);right:var(--gr);width:auto;padding:16px;gap:12px}
+  .spec dl{grid-template-columns:1fr 1fr 1fr}.spec dl div:nth-child(n+4){display:none}
+  .spec-top b{font-size:24px}.spec-sub{display:none}
+  .config{top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:none!important;left:var(--gx);right:var(--gr);width:auto;padding:14px;gap:10px;max-height:46vh}
+  .cfg-head h2{font-size:24px}.cfg-head .kicker{display:none}
+  .config .switch{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .config .switch button{justify-content:center;font-size:12px;padding:6px;min-height:42px}
+  .config .switch .sw{display:none}
+  .cfg-opts{grid-template-columns:1fr 1fr;column-gap:10px}.cfg-opts .cfg-lab{grid-column:1/-1}
+  .opt{font-size:13px;min-height:36px;gap:8px}
+}
+/* cabin layer (above the WebGL canvas, below the copy) */
+#cabin{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;visibility:hidden;background:var(--bg);overflow:hidden}
+#cabin video,#cabin canvas,#cabin .shot{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#cabin video{object-fit:cover}
+#cabin .shot{background:center/cover no-repeat;will-change:opacity,transform}
+/* light sweep between two pictures: a soft warm band on the edge of the reveal */
+#sweep{position:absolute;z-index:4;top:0;bottom:0;left:-22vw;width:44vw;opacity:0;pointer-events:none;mix-blend-mode:screen;will-change:transform,opacity;
+  background:linear-gradient(90deg,transparent,rgba(255,236,208,.10) 30%,rgba(255,240,220,.85) 50%,rgba(255,236,208,.10) 70%,transparent)}
+.shot-cta{right:max(calc(var(--pad) + 90px),env(safe-area-inset-right,0px));bottom:12vh;display:grid;justify-items:end;gap:10px}
+.shot-note{font:400 12px var(--mono);letter-spacing:.08em;color:#d8d1c5;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+
+@media (max-width:900px){
+  .nav nav,.tel{display:none}
+  .brand small{display:none}.brand b{font-size:14px}
+  .rail{display:none}
+  .hero-copy,.fact{bottom:16vh;right:var(--gr)}
+  .drag{left:var(--gx);right:auto;top:96px;bottom:auto}
+  .shot-cta{left:var(--gx);right:auto;bottom:max(20px,env(safe-area-inset-bottom,0px));justify-items:start}
+  .styles{right:var(--gr);gap:10px;bottom:max(16px,env(safe-area-inset-bottom,0px))}
+  .styles h2{font-size:26px}
+  .styles .now{display:none}
+  .switch{flex-wrap:nowrap;gap:6px}
+  .switch button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;gap:6px;font-size:12px;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .switch .sw i{width:12px;height:12px;margin-left:-4px}
+  .switch .sw i:nth-child(3){display:none}
+  .callout b{font-size:22px}
+  .cta{grid-template-columns:1fr;align-content:start;overflow:auto;padding-top:90px;padding-right:var(--gr)}
+  .cta::before{position:fixed;background-position:center;background-image:linear-gradient(180deg,rgba(5,5,6,.9) 0%,rgba(5,5,6,.72) 55%,rgba(5,5,6,.88) 100%),url(assets/cabin/cabin.webp)}
+  .addr{grid-template-columns:1fr;gap:10px;margin-top:18px}
+}
+/* configurator over the photo, form states, rail clearance */
+.ch-block:not(.live) a,.ch-block:not(.live) button,.ch-block:not(.live) label,.ch-block:not(.live) input,.ch-block:not(.live) form{pointer-events:none}
+.config.live,.cta.live{pointer-events:auto}
+.spec,.config{right:max(calc(var(--pad) + 112px),env(safe-area-inset-right,0px))}
+.spec-cta .btn{white-space:nowrap}
+.f-cfg{display:grid;gap:4px}.f-cfg span{font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.f-cfg b{font-weight:400;font-size:14px;line-height:1.4;color:var(--fg)}
+.form input[aria-invalid="true"]{border-bottom-color:#e0705a}.note.bad{color:#ef8c78}
+.cta{overflow:auto}.cta .credit{max-width:none}
+@media (max-width:900px){
+  .spec,.config{left:var(--gx);right:var(--gr)}
+  .nav .btn{white-space:nowrap;min-height:44px;padding:0 16px;font-size:13px}
+  .hint-cursor{display:none}
+  .config{max-height:none;gap:8px}.config .cfg-group{gap:6px}
+  .opt{min-height:40px;font-size:13px;line-height:1.15}
+  .cfg-sum{grid-template-columns:1fr auto;align-items:center;padding-top:8px}.cfg-sum .btn{padding:0 16px;font-size:13px}
+  .cta{padding-top:74px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));gap:12px}
+  .cta h2{font-size:34px;margin:6px 0 0}.cta p:not(.credit){display:none}
+  .addr{grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px;font-size:12px;line-height:1.35}.addr .k{margin-bottom:2px}
+  .form{gap:9px;padding:14px 16px}.form label{gap:2px}.form input,.form select{font-size:16px;padding:5px 0}.form .consent{font-size:12px}
+  .f-cfg b{font-size:13px;line-height:1.3}.note:empty{display:none}
+  .credit{font-size:12px;line-height:1.35;margin:0}
+}
+.nogl-hero{display:none}
+html.nogl #gl,html.nogl #cabin,html.nogl .vignette,html.nogl #veil,html.nogl .curtain,html.nogl .loader,html.nogl .rail,html.nogl .scroll,html.nogl .callout,html.nogl .ch-block{display:none}
+html.nogl .ui{position:relative;pointer-events:auto}
+html.nogl .nogl-hero{display:block;height:100vh;height:100svh;background:linear-gradient(180deg,rgba(5,5,6,.2),rgba(5,5,6,.1) 40%,rgba(5,5,6,.92)),url(assets/cabin/flyin_poster.jpg) 58% 50%/cover}
+html.nogl .ch-block.intro{display:grid;position:absolute;visibility:visible;opacity:1;transform:none;top:42vh;bottom:auto}
+@media (max-width:900px){html.nogl .ch-block.intro{top:54svh}}
+html.nogl .intro::before{content:"";position:absolute;z-index:-1;left:-24vw;right:-18vw;top:-24vh;bottom:-24vh;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.88),rgba(0,0,0,.6) 50%,transparent)}
+html.nogl .ch-block.cta{display:grid;position:relative;inset:auto;min-height:100vh;visibility:visible;opacity:1;transform:none;pointer-events:auto;padding-top:60px;padding-bottom:60px;overflow:visible}
+html.nogl .cta *{pointer-events:auto}
+/* М-3: phone turned sideways (low screens): two columns again, nothing under the header, the form fits */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .nav{padding-top:10px;padding-bottom:10px}
+  .nav .btn{min-height:38px}
+  .showcase-h{top:64px;right:auto;max-width:44vw}
+  .showcase-h h2{font-size:clamp(28px,4.4vw,40px)}
+  .spec{left:auto;right:var(--gr);width:min(400px,50vw);top:60px;bottom:auto;padding:14px;gap:10px}
+  .hero-copy,.fact{bottom:12vh;right:auto;max-width:56vw}
+  .hero-copy h1,.hero-copy h2{font-size:clamp(30px,5vw,46px)}
+  .fact b{font-size:clamp(44px,8vw,72px)}
+  .drag{top:auto;bottom:12vh;left:auto;right:var(--gr)}
+  .config{left:auto;right:var(--gr);width:min(440px,54vw);top:58px;bottom:8px;max-height:none;overflow:auto;padding:12px}
+  .cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;padding-top:58px;gap:8px 20px}
+  .cta>div{grid-column:1}.cta>.form{grid-column:2;grid-row:1/span 2;align-self:start}
+  .cta h2{font-size:28px}
+  .addr{grid-template-columns:1fr 1fr}
+  .form{gap:5px;padding:8px 14px}.form input,.form select{padding:3px 0}
+  .credit{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){.drag .orb::before{animation:none}.loader .title .ch{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<canvas id="gl" aria-label="3D-сцена: Mercedes-Benz V-Class и салон"></canvas>
+<!-- cabin: Gemini/Veo material that replaces the 3D interior (fly-in video, depth "3D photo", detail shots) -->
+<div id="cabin" aria-hidden="true">
+  <video id="flyin" muted playsinline preload="none" poster="assets/cabin/flyin_poster.jpg" data-src="assets/cabin/flyin.mp4"></video>
+  <canvas id="photo3d"></canvas>
+  <div class="shot" id="s-stitch" data-bg="assets/cabin/d_stitch.webp"></div>
+  <div class="shot" id="s-table" data-bg="assets/cabin/d_table.webp"></div>
+  <div class="shot" id="s-ceiling" data-bg="assets/cabin/d_ceiling.webp"></div>
+  <div class="shot" id="s-screen" data-bg="assets/cabin/d_screen.webp"></div>
+  <i id="sweep"></i>
+</div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<div class="curtain t" aria-hidden="true"></div><div class="curtain b" aria-hidden="true"></div>
+<div class="loader">
+  <span class="kicker">Ателье мобильных кабинетов · с 2003 года</span>
+  <div class="title" id="title" role="img" aria-label="Технологии роскоши">Технологии <br><em>роскоши</em></div>
+  <div class="load"><div class="track"><i id="load-bar"></i></div><span id="load-pct">0%</span></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Технологии роскоши">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="24" r="18.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 2.4"/><text x="24" y="30.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="19" font-style="italic" fill="currentColor">ТР</text></svg>
+    <span><b>Технологии роскоши</b><small>ателье мобильных кабинетов</small></span>
+  </a>
+  <div class="nav-r"><a class="tel" href="tel:+78006000822">8 (800) 600-08-22</a><a class="btn" href="#cta" id="nav-cta" data-jump="23">Оставить заявку</a></div>
+</header>
+
+<div class="rail" aria-hidden="true"><i><span>01</span></i><i><span>02</span></i><i><span>03</span></i><i><span>04</span></i><i><span>05</span></i><i><span>06</span></i><i><span>07</span></i></div>
+
+<main class="ui">
+  <div class="nogl-hero" aria-hidden="true"></div>
+  <section class="ch-block hero-copy intro" data-in="-1" data-out="0.7">
+    <span class="kicker">Официальный VanPartner Mercedes-Benz</span>
+    <h1>Кабинет, который <br><em>едет с вами</em></h1>
+    <p>Индивидуальные интерьеры на базе Mercedes-Benz V-Class. Каждый салон собирается вручную под одного заказчика.</p>
+  </section>
+  <section class="ch-block showcase-h" data-in="0.85" data-out="3.2">
+    <span class="kicker">Mercedes-Benz V-Class · Executive Lounge</span>
+    <h2>Ваш V‑Class. <br><em>Ваши правила.</em></h2>
+  </section>
+  <aside class="ch-block spec" data-in="0.9" data-out="3.2" aria-label="Характеристики">
+    <div class="spec-top"><span class="kicker">Характеристики</span><b>V-Class Executive</b><span class="spec-sub">Мобильный кабинет на 2 места</span></div>
+    <dl>
+      <div><dt>Длина кузова</dt><dd>5 140 мм</dd></div>
+      <div><dt>Колёсная база</dt><dd>3 200 мм</dd></div>
+      <div><dt>Кресла</dt><dd>2 × Executive Lounge</dd></div>
+      <div><dt>Перегородка</dt><dd>Экран и холодильник</dd></div>
+      <div><dt>Производство</dt><dd>Зеленоград, 7 цехов</dd></div>
+      <div><dt>Качество</dt><dd>ISO 9001:2015</dd></div>
+    </dl>
+    <div class="spec-cta"><a class="btn solid" href="#config" data-jump="19.8">Собрать свой салон</a><span class="badge">VanPartner Mercedes-Benz</span></div>
+  </aside>
+  <section class="ch-block fact" data-in="3.2" data-out="4.5"><small>С 2003 года</small><b>20+</b><span>лет строим мобильные кабинеты для тех, кто ценит своё время</span></section>
+  <section class="ch-block fact" data-in="4.5" data-out="5.5"><small>Статус</small><b>Van<em style="font-style:italic;color:var(--gold)">Partner</em></b><span>Официальный партнёр Mercedes-Benz: переоборудуем автомобили официально</span></section>
+  <section class="ch-block fact" data-in="5.5" data-out="6.5"><small>Производство полного цикла</small><b>95%</b><span>комплектующих делаем сами, в семи цехах в Зеленограде. Сертификат ISO 9001:2015</span></section>
+  <section class="ch-block fact" data-in="6.5" data-out="7.45"><small>Репутация</small><b>400+</b><span>заказчиков рекомендуют нас друзьям. Так клиентская база росла двадцать лет</span></section>
+  <div class="ch-block drag" data-in="5.6" data-out="7.4"><span class="orb"></span>Потяните, чтобы повернуть камеру</div>
+  <section class="ch-block hero-copy" data-in="7.45" data-out="9.36" data-w="0.2">
+    <span class="kicker">Сдвижная дверь открывается</span>
+    <h2>Тишина. <br><em>Как в кабинете.</em></h2>
+    <p>Как костюм у частного портного: салон подгоняют под привычки владельца, а не наоборот.</p>
+  </section>
+  <section class="ch-block hero-copy on-photo fly-line" data-in="9.62" data-out="11.5" data-w="0.3">
+    <h2>Добро пожаловать <em>на борт.</em></h2>
+  </section>
+  <section class="ch-block hero-copy on-photo" data-in="11.62" data-out="12.85">
+    <span class="kicker">Салон Executive Lounge</span>
+    <h2>Ваш кабинет. <br><em>В деталях.</em></h2>
+  </section>
+  <div class="ch-block drag hint-cursor" data-in="11.62" data-out="12.85"><span class="orb"></span>Ведите курсором: салон объёмный</div>
+  <div class="ch-block shot-cta" data-in="13.0" data-out="17.4" data-w="0.3"><span class="shot-note">Крупные планы: отделка Matterhorn</span><a class="btn solid" href="#config" data-jump="19.8">Собрать свой салон</a></div>
+  <div class="callout" id="c-stitch"><i></i><u></u><div><b>Стёжка ручной работы</b><span>Ромб и перфорация по коже Nappa</span></div></div>
+  <div class="callout" id="c-table"><i></i><u></u><div><b>Корень ореха</b><span>Глянцевый шпон с хромированной кромкой</span></div></div>
+  <div class="callout" id="c-ceiling"><i></i><u></u><div><b>Световой потолок</b><span>Панели с мягкой подсветкой во всю длину салона</span></div></div>
+  <div class="callout" id="c-screen"><i></i><u></u><div><b>Экран в перегородке</b><span>Видеосвязь и кино без посторонних</span></div></div>
+  <aside class="ch-block config" id="config" data-lenis-prevent data-in="19.0" data-out="21.0" aria-label="Конфигуратор салона">
+    <div class="cfg-head"><span class="kicker">Конфигуратор</span><h2>Соберите <em>свой салон</em></h2></div>
+    <div class="cfg-group"><span class="cfg-lab">Стиль отделки</span>
+      <div class="switch">
+        <button type="button" data-style="matterhorn" aria-pressed="true"><span class="sw"><i style="background:#7d6a5b"></i><i style="background:#4a2614"></i></span>Matterhorn</button>
+        <button type="button" data-style="everest" aria-pressed="false"><span class="sw"><i style="background:#d3c6ad"></i><i style="background:#121111"></i></span>Everest</button>
+        <button type="button" data-style="dome" aria-pressed="false"><span class="sw"><i style="background:#e4e2dd"></i><i style="background:#33261f"></i></span>Dôme du&nbsp;Goûter</button>
+      </div></div>
+    <div class="cfg-group cfg-opts"><span class="cfg-lab">Опции</span>
+      <label class="opt"><input type="checkbox" data-opt="ceiling" data-name="Световой потолок" checked><span class="tg"></span>Световой потолок</label>
+      <label class="opt"><input type="checkbox" data-opt="screen" data-name="Экран в перегородке" checked><span class="tg"></span>Экран в перегородке</label>
+      <label class="opt"><input type="checkbox" data-opt="curtains" data-name="Шторы с приводом" checked><span class="tg"></span>Шторы с приводом</label>
+    </div>
+    <div class="cfg-sum"><span id="cfg-summary" role="status"></span><a class="btn solid" href="#cta" data-jump="23">Получить расчёт</a></div>
+  </aside>
+  <section class="ch-block cta" id="cta" data-lenis-prevent data-in="21.3" data-out="99" data-w="0.2">
+    <div>
+      <span class="kicker">Шоурум</span>
+      <h2>Посмотрите <br><em>своими глазами</em></h2>
+      <p>Приезжайте в шоурум на Рублёвском шоссе или на производство в Зеленоград. Покажем салоны вживую и обсудим ваш.</p>
+      <div class="addr">
+        <div><span class="k">Шоурум</span>Москва, Рублёвское ш., 52А<br>ТЦ «Casa Ricca Expo»<br>10:00–21:00</div>
+        <div><span class="k">Производство</span>Зеленоград, пр-д 4807, д. 1, стр. 1</div>
+        <div><span class="k">Связь</span><a href="tel:+78006000822">8 (800) 600-08-22</a><br><a href="mailto:sales@luxaria.ru">sales@luxaria.ru</a></div>
+      </div>
+    </div>
+    <form class="form" id="cta-form" novalidate>
+      <label for="f-name">Имя<input id="f-name" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+      <label for="f-tel">Телефон<input id="f-tel" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" inputmode="tel" required></label>
+      <label for="f-car">Автомобиль<select id="f-car"><option>Mercedes-Benz V-Class</option><option>Mercedes-Benz Sprinter VIP</option><option>Voyah VIP</option></select></label>
+      <div class="f-cfg"><span>Ваш салон</span><b id="f-config"></b></div>
+      <label class="consent" for="f-ok"><input type="checkbox" id="f-ok" required><span>Согласен на обработку персональных данных в соответствии с <a href="policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+      <button class="btn solid" type="submit">Записаться в шоурум</button>
+      <span class="note" id="cta-note" role="status"></span>
+    </form>
+    <p class="credit">3D-модель кузова: «2020 Mercedes-Benz EQV» — tonielpro520, <a href="https://sketchfab.com/3d-models/2020-mercedes-benz-eqv-65a80e8e84c149c18023030733b41a66" target="_blank" rel="noopener">Sketchfab</a>, лицензия CC BY 4.0.</p>
+  </section>
+</main>
+<div class="scroll" id="top" aria-hidden="true"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<script>
+  // split the intro title into letters for the reveal
+  (function () {
+    const h = document.getElementById('title'); let i = 0;
+    const wrap = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment(); [...n.textContent].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.animationDelay = (0.15 + i++ * 0.045) + 's'; f.appendChild(s); }); n.replaceWith(f); }
+      else if (n.nodeType === 1 && n.tagName !== 'BR') wrap(n);
+    });
+    wrap(h);
+  })();
+</script>
+<script type="module">
+  // З-6: the 3D page only where WebGL works; otherwise the static page (picture, first words, form)
+  const c = document.createElement('canvas');
+  if ((c.getContext('webgl2') || c.getContext('webgl')) && !new URLSearchParams(location.search).has('nogl')) import('./app.js');
+  else { document.documentElement.classList.add('nogl'); import('./form.js').then((m) => m.initForm()); }
+</script>
+</body>
+</html>
